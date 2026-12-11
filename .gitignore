@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/vision/
+test-results/
+playwright-report/
+vdo/
+.env
+.env.*

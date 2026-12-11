@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#161923" />
+    <meta name="description" content="วาดรูน เทรนโมเดล และร่ายคาถาในสวนพิกเซล" />
+    <title>Pixel Spell Lab</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="wordmark" href="./" lang="en"><span class="brand-mark" aria-hidden="true"></span>Pixel Spell Lab</a>
+        <span class="local-note">ประมวลผลในเครื่อง</span>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="intro">
+        <h1>สวนกลางคืน</h1>
+        <p>วาดรูนหนึ่งเส้น สอนให้สวนจำ แล้วลองร่ายคาถา</p>
+      </div>
+      <div class="layout">
+        <div class="garden-area">
+          <section class="stage" aria-labelledby="garden-title">
+            <h2 id="garden-title" class="sr-only">เรือนกระจก</h2>
+            <div class="garden-view">
+              <canvas id="garden" width="432" height="232" aria-label="เรือนกระจกพิกเซลใต้แสงจันทร์" role="img"></canvas>
+            </div>
+            <div class="garden-caption">
+              <div role="status">
+                <p id="garden-status">ดูตัวอย่างคาถาจากสมุดรูน</p>
+                <p id="spell-badge" class="spell-result" hidden></p>
+              </div>
+              <span id="cast-count" class="mini">ร่ายสำเร็จ 0</span>
+            </div>
+          </section>
+          <section class="codex" aria-labelledby="codex-title">
+            <div class="section-head">
+              <h2 id="codex-title">สมุดรูน</h2>
+              <span id="codex-round" class="mini">ตัวอย่างฝึก</span>
+            </div>
+            <ul class="rune-index" id="runes" role="list"></ul>
+          </section>
+        </div>
+        <aside class="workbench" aria-label="โต๊ะทดลอง">
+          <section class="capture" aria-labelledby="input-title">
+            <div class="section-head">
+              <h2 id="input-title">พื้นที่วาดรูน</h2>
+              <span id="input-indicator" class="input-state mini" data-state="off"><span id="input-mode" lang="en">Pointer</span></span>
+            </div>
+            <div class="input-buttons" role="group" aria-label="วิธีวาดรูน" lang="en">
+              <button type="button" id="mouse" aria-pressed="true">Try with mouse</button>
+              <button type="button" id="camera" aria-pressed="false">Enable camera</button>
+            </div>
+            <div id="pad" class="pad" tabindex="0" role="group" aria-label="พื้นที่วาดรูน" aria-describedby="pad-help">
+              <video id="video" playsinline muted hidden></video>
+              <canvas id="trace" aria-hidden="true"></canvas>
+              <div class="reticle" id="pad-prompt" aria-hidden="true"><small>ลากเส้นตรงนี้</small></div>
+            </div>
+            <p id="pad-help" class="helper" role="status">กดค้างแล้วลากด้วยเมาส์ หรือแตะค้างแล้วลาก</p>
+          </section>
+          <section class="workshop" aria-labelledby="workshop-title">
+            <div class="section-head">
+              <h2 id="workshop-title">ฝึกคาถา</h2>
+              <span id="model-indicator" class="mini">รอเทรน</span>
+            </div>
+            <div class="phases" role="group" aria-label="ขั้นตอนการทดลอง">
+              <button type="button" data-mode="train" aria-pressed="true">Train</button>
+              <button type="button" data-mode="test" aria-pressed="false" disabled>Test</button>
+              <button type="button" data-mode="cast" aria-pressed="false" disabled>Cast</button>
+            </div>
+            <div id="label-row" class="label-row">
+              <label for="rune-label">ป้ายกำกับ</label>
+              <select id="rune-label">
+                <option value="sprout">Sprout · วงกลม</option>
+                <option value="rain">Rain · ตัว V</option>
+                <option value="fireflies">Fireflies · ซิกแซ็ก</option>
+              </select>
+            </div>
+            <p id="lab-status" class="helper" role="status">เลือกรูน แล้ววาด 5 ครั้งต่อรูน</p>
+            <div class="work-actions">
+              <button type="button" id="undo" disabled>ย้อนตัวอย่าง</button>
+              <button type="button" id="fit" class="primary" disabled>Train model <span id="train-total">0/15</span></button>
+              <button type="button" id="evaluate" class="primary" hidden disabled>Evaluate <span id="test-total">0/6</span></button>
+            </div>
+            <div id="report" class="report" hidden></div>
+            <button type="button" id="reset" class="text-button" disabled>ล้างข้อมูลการฝึก</button>
+          </section>
+        </aside>
+      </div>
+      <footer>ข้อมูลการฝึกเก็บในแท็บนี้และหายเมื่อรีเฟรชหน้า</footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
